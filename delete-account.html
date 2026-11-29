@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Delete Your Fastence Account</title>
+  <style>
+    :root {
+      --bg: #FFFDF7;
+      --card: #FFFFFF;
+      --ink: #14231C;
+      --ink2: #5B6459;
+      --green: #22C55E;
+      --green-strong: #15803D;
+      --coral: #FF6B4A;
+      --border: #E5E7EB;
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --ok-bg: #F0FDF4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 28px 16px 56px;
+    }
+    .wrap { max-width: 640px; margin: 0 auto; }
+    .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+    .brand-name { font-family: Fredoka, Inter, system-ui, sans-serif; font-size: 28px; font-weight: 700; margin: 0; }
+    .brand-sub { color: var(--ink2); font-size: 14px; margin: 2px 0 0; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 12px rgba(20, 35, 28, 0.04);
+    }
+    h1 { font-size: 24px; margin: 0 0 8px; }
+    h2 { font-size: 18px; margin: 0 0 10px; }
+    p { margin: 0 0 12px; color: var(--ink); }
+    .muted { color: var(--ink2); font-size: 14px; }
+    ul { margin: 0 0 12px; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    input[type="email"], input[type="text"] {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      font-size: 16px;
+      color: var(--ink);
+      background: #fff;
+      margin-bottom: 12px;
+    }
+    input:focus { outline: none; border-color: var(--green-strong); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--coral); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--border); margin-top: 8px; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .alert {
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 14px;
+      margin-top: 12px;
+    }
+    .alert-err { background: var(--danger-bg); color: var(--danger); border: 1px solid #FECACA; }
+    .alert-ok { background: var(--ok-bg); color: var(--green-strong); border: 1px solid #BBF7D0; }
+    .hidden { display: none; }
+    footer { text-align: center; font-size: 13px; color: var(--ink2); margin-top: 24px; }
+    footer a { color: var(--green-strong); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="brand">
+      <svg width="52" height="52" viewBox="0 0 104 104" aria-hidden="true">
+        <rect width="104" height="104" rx="30" fill="#FF6B4A"/>
+        <circle cx="52" cy="52" r="28" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"
+          stroke-dasharray="106 70" transform="rotate(-90 52 52)"/>
+        <circle cx="52" cy="52" r="28" fill="none" stroke="#22C55E" stroke-width="11" stroke-linecap="round"
+          stroke-dasharray="42 134" transform="rotate(146 52 52)"/>
+      </svg>
+      <div>
+        <p class="brand-name">Fastence</p>
+        <p class="brand-sub">Account &amp; Data Deletion Request</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <h1>Delete your Fastence account</h1>
+      <p>Use this page to permanently delete your Fastence account without opening the Android app, or follow the in-app path below.</p>
+      <ul>
+        <li><strong>Deleted immediately on our servers:</strong> your Fastence authentication account, email address, sign-in identity (Google / email OTP) and active sessions.</li>
+        <li><strong>On-device data:</strong> your fasting sessions, profile, safety answers, weight/water log, schedule and reminders are stored encrypted only on your Android device (never uploaded to our servers in v1.0). Deleting your account in-app removes them automatically; if you delete via this page, uninstalling the app or tapping <em>Profile → Privacy &amp; data → Delete my data from this device</em> removes them from your phone.</li>
+        <li><strong>Data retained:</strong> none after deletion, except any JSON export files you previously saved to your own device or cloud storage.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="self-service-card">
+      <h2>Option 1 · Instant self-service deletion</h2>
+      <p class="muted">Verify your account email with a 6-digit code to permanently delete your account right away.</p>
+
+      <div id="config-warning" class="alert alert-err hidden">
+        Self-service deletion is not yet configured on this host. Copy <code>config.example.js</code> to <code>config.js</code> and set your public Supabase URL and publishable key, or use Option 2 below.
+      </div>
+
+      <div id="step-email">
+        <label for="email-input">Account email address</label>
+        <input id="email-input" type="email" autocomplete="email" placeholder="you@example.com" />
+        <button id="send-btn" class="btn btn-primary" type="button">Send 6-digit verification code</button>
+      </div>
+
+      <div id="step-code" class="hidden">
+        <p class="muted">Enter the 6-digit code sent to <strong id="sent-email-label"></strong>.</p>
+        <label for="code-input">6-digit verification code</label>
+        <input id="code-input" type="text" inputmode="numeric" maxlength="6" placeholder="123456" />
+        <button id="verify-btn" class="btn btn-primary" type="button">Verify code</button>
+        <button id="back-email-btn" class="btn btn-outline" type="button">Use a different email</button>
+      </div>
+
+      <div id="step-confirm" class="hidden">
+        <p>Signed in as <strong id="authed-email-label"></strong>. This permanently deletes your Fastence online account and cannot be undone.</p>
+        <label for="delete-input">Type DELETE to confirm</label>
+        <input id="delete-input" type="text" autocomplete="off" placeholder="DELETE" />
+        <button id="delete-btn" class="btn btn-danger" type="button" disabled>Permanently delete my account</button>
+      </div>
+
+      <div id="step-done" class="alert alert-ok hidden">
+        <strong>Account deleted.</strong> Your Fastence authentication account has been permanently removed. If the app is still installed on your Android device, uninstall it or clear its local data to remove on-device records.
+      </div>
+
+      <div id="status-error" class="alert alert-err hidden" role="alert"></div>
+    </section>
+
+    <section class="card">
+      <h2>Option 2 · Delete in the Android app</h2>
+      <p>Open <strong>Fastence → Profile → Privacy &amp; data → Delete account</strong>, type <strong>DELETE</strong>, and confirm. This deletes both your online account and all encrypted data on your phone immediately.</p>
+
+      <h2 style="margin-top:18px;">Option 3 · Email support</h2>
+      <p class="muted">
+        If you signed in with Google and cannot receive an email code, send a deletion request from your account email address to
+        <a id="support-link" href="mailto:navhoqo@gmail.com?subject=Fastence%20Account%20Deletion%20Request">navhoqo@gmail.com</a>.
+        Verified requests are completed within 30 days.
+      </p>
+    </section>
+
+    <footer>
+      <span id="dev-footer">Fastence · Voodia apps</span> ·
+      <a href="privacy.html">Privacy Policy</a> ·
+      <a href="terms.html">Terms of Service</a>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.FASTENCE_WEB_CONFIG || {};
+      const origin = (cfg.supabaseUrl || "").replace(/\/+$/, "");
+      const apikey = cfg.supabasePublishableKey || "";
+      const supportEmail = cfg.supportEmail || "navhoqo@gmail.com";
+      const developerName = cfg.developerName || "Voodia apps";
+
+      const supportLink = document.getElementById("support-link");
+      supportLink.href = "mailto:" + encodeURIComponent(supportEmail) + "?subject=" + encodeURIComponent("Fastence Account Deletion Request");
+      supportLink.textContent = supportEmail;
+      document.getElementById("dev-footer").textContent = "Fastence · " + developerName;
+
+      const configured = origin.startsWith("https://") && !origin.includes("YOUR_PROJECT_REF") && apikey.startsWith("sb_publishable_") && !apikey.includes("YOUR_KEY");
+      const configWarning = document.getElementById("config-warning");
+      const stepEmail = document.getElementById("step-email");
+      const stepCode = document.getElementById("step-code");
+      const stepConfirm = document.getElementById("step-confirm");
+      const stepDone = document.getElementById("step-done");
+      const errBox = document.getElementById("status-error");
+
+      const emailInput = document.getElementById("email-input");
+      const codeInput = document.getElementById("code-input");
+      const deleteInput = document.getElementById("delete-input");
+      const sendBtn = document.getElementById("send-btn");
+      const verifyBtn = document.getElementById("verify-btn");
+      const backBtn = document.getElementById("back-email-btn");
+      const deleteBtn = document.getElementById("delete-btn");
+
+      let currentEmail = "";
+      let accessToken = "";
+
+      if (!configured) {
+        configWarning.classList.remove("hidden");
+        sendBtn.disabled = true;
+      }
+
+      function showError(msg) {
+        if (!msg) { errBox.classList.add("hidden"); errBox.textContent = ""; return; }
+        errBox.textContent = msg;
+        errBox.classList.remove("hidden");
+      }
+
+      async function api(path, body, bearer) {
+        const headers = { "Content-Type": "application/json", "apikey": apikey };
+        if (bearer) headers["Authorization"] = "Bearer " + bearer;
+        const res = await fetch(origin + path, { method: "POST", headers, body: JSON.stringify(body || {}) });
+        const text = await res.text();
+        let data = {};
+        try { data = text ? JSON.parse(text) : {}; } catch (_) {}
+        if (!res.ok) {
+          const code = data.error_code || data.error || data.msg || ("HTTP " + res.status);
+          throw new Error(code);
+        }
+        return data;
+      }
+
+      sendBtn.addEventListener("click", async function () {
+        showError("");
+        const email = emailInput.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showError("Please enter a valid email address.");
+          return;
+        }
+        sendBtn.disabled = true;
+        try {
+          // create_user: false prevents accidentally creating an account on the deletion page.
+          await api("/auth/v1/otp", { email: email, create_user: false });
+          currentEmail = email;
+          document.getElementById("sent-email-label").textContent = email;
+          stepEmail.classList.add("hidden");
+          stepCode.classList.remove("hidden");
+          codeInput.value = "";
+          codeInput.focus();
+        } catch (err) {
+          showError("Could not send a verification code for that email. Make sure you entered the email registered with Fastence, or use Option 3 below.");
+        } finally {
+          sendBtn.disabled = false;
+        }
+      });
+
+      backBtn.addEventListener("click", function () {
+        showError("");
+        stepCode.classList.add("hidden");
+        stepEmail.classList.remove("hidden");
+      });
+
+      verifyBtn.addEventListener("click", async function () {
+        showError("");
+        const token = codeInput.value.trim();
+        if (!/^\d{6}$/.test(token)) {
+          showError("Enter the 6-digit numeric code from your email.");
+          return;
+        }
+        verifyBtn.disabled = true;
+        try {
+          const session = await api("/auth/v1/verify", { type: "email", email: currentEmail, token: token });
+          if (!session.access_token) throw new Error("missing_token");
+          accessToken = session.access_token;
+          document.getElementById("authed-email-label").textContent = (session.user && session.user.email) || currentEmail;
+          stepCode.classList.add("hidden");
+          stepConfirm.classList.remove("hidden");
+          deleteInput.value = "";
+          deleteBtn.disabled = true;
+          deleteInput.focus();
+        } catch (err) {
+          showError("The code is invalid or expired. Check your email or request a new code.");
+        } finally {
+          verifyBtn.disabled = false;
+        }
+      });
+
+      deleteInput.addEventListener("input", function () {
+        deleteBtn.disabled = deleteInput.value !== "DELETE";
+      });
+
+      deleteBtn.addEventListener("click", async function () {
+        showError("");
+        if (deleteInput.value !== "DELETE" || !accessToken) return;
+        deleteBtn.disabled = true;
+        try {
+          const result = await api("/functions/v1/delete-account", {}, accessToken);
+          if (result.deleted === false) throw new Error("delete_failed");
+          accessToken = "";
+          stepConfirm.classList.add("hidden");
+          stepDone.classList.remove("hidden");
+        } catch (err) {
+          showError("Could not complete account deletion right now. Please try again or email " + supportEmail + ".");
+          deleteBtn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
