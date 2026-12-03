@@ -19,36 +19,38 @@
 <body>
   <main class="wrap">
     <h1>Fastence Privacy Policy</h1>
-    <p class="meta">Voodia apps · Last updated: November 29, 2026</p>
+    <p class="meta">Voodia apps · Last updated: December 1, 2026</p>
 
     <h2>Who we are</h2>
     <p>Fastence ("the app", "we", "us") is provided by Voodia apps, Uzbekistan. We are responsible for the personal data described in this policy. This policy explains what data the Fastence Android app handles, where it is stored, and your privacy rights.</p>
 
     <h2>Data we handle</h2>
     <ul>
-      <li><strong>Account &amp; authentication data (stored by our authentication provider):</strong> email address, sign-in method (Google or 6-digit email code), internal account ID and session metadata required to sign you in.</li>
+      <li><strong>Account &amp; authentication data (stored by our authentication provider):</strong> email address, sign-in method (Google, 6-digit email code or email/password), internal account ID and session metadata required to sign you in.</li>
       <li><strong>Health, fasting &amp; profile data (stored locally on your device):</strong> name, sex, age, weight, height, weight log, daily water intake, fasting plan, weekly schedule, fasting sessions (start, end, mode, completion status), mood and hunger check-ins (including optional notes), achievements and safety screening answers (such as pregnancy, diabetes or a history of eating disorders).</li>
-      <li><strong>App preferences (stored locally on your device):</strong> language, units, time format, theme, motion setting, reminder preferences and timer notification setting.</li>
+      <li><strong>App preferences (stored locally on your device):</strong> language, units, time format, theme, motion setting, reminder preferences, timer notification setting and your analytics choice.</li>
+      <li><strong>Optional anonymous product analytics (only if you opt in):</strong> if you enable <em>Share anonymous usage analytics</em> on the consent screen or in <em>Profile → Privacy &amp; data</em>, we collect anonymized app interaction events (onboarding step progression, screens viewed, non-sensitive button taps, session duration and drop-off points) via PostHog EU Cloud. Session Replay, Autocapture, automatic screen capture, deep-link capture, person profiles and IP-based geolocation are disabled. Analytics never includes your name, email, age, weight, height, BMI, medical/safety answers, fasting results or durations, check-in notes or location.</li>
     </ul>
-    <p>We do not collect precise location, contacts, photos, advertising IDs or third-party behavioral analytics.</p>
+    <p>We do not collect precise or IP-derived location, contacts, photos or advertising IDs.</p>
 
     <h2>Where your data is stored &amp; security</h2>
-    <p>Authentication data is processed by Supabase and protected with HTTPS/TLS in transit and encryption at rest. Your health, fasting, profile and preference records are stored only on your Android device in encrypted local storage backed by Android Keystore. Fastence v1.0 does not upload health records to our servers and does not sync them across devices.</p>
+    <p>Authentication data is processed by Supabase and protected with HTTPS/TLS in transit and encryption at rest. Your health, fasting, profile and preference records are stored only on your Android device in encrypted local storage backed by Android Keystore. Fastence v1.0 does not upload health records to our servers and does not sync them across devices. Optional anonymized product analytics (when enabled by you) is transmitted over HTTPS/TLS to PostHog EU Cloud (EU region) with IP geolocation disabled.</p>
 
     <h2>Health data &amp; explicit consent</h2>
-    <p>Health data is processed on your device only with your explicit consent on the first-launch consent screen. You can withdraw consent at any time by clearing your device data or deleting your account.</p>
+    <p>Health data is processed on your device only with your explicit consent on the first-launch consent screen. You can withdraw consent at any time by clearing your device data or deleting your account. Anonymous product analytics is optional, disabled by default, and can be turned off at any time in <em>Profile → Privacy &amp; data</em>.</p>
 
     <h2>Why we use your data</h2>
     <ul>
-      <li>To sign you in securely using Google or a 6-digit email code.</li>
+      <li>To sign you in securely using Google, a 6-digit email code or email/password.</li>
       <li>To run the app on your device: track fasts, calculate statistics, streaks and achievements, show widgets and deliver the reminders you turned on.</li>
       <li>To keep you safe: apply safety limits based on your answers (such as capping fasting length at 14 hours or blocking fasting).</li>
+      <li>To improve onboarding clarity, navigation and features (only when you opt in to anonymous usage analytics).</li>
       <li>To answer support messages if you contact us.</li>
     </ul>
-    <p>We do not use your health data for advertising and we never sell or rent your personal data.</p>
+    <p>We do not use your health data or analytics for advertising and we never sell or rent your personal data.</p>
 
     <h2>Sharing</h2>
-    <p>We share account authentication data only with Supabase, our configured email delivery provider (to send 6-digit sign-in codes) and Google (only when you choose Google Sign-In). We may disclose account data if required by law. We never sell your personal data or share health data with advertisers or data brokers.</p>
+    <p>We share account authentication data only with Supabase, our configured email delivery provider (to send 6-digit sign-in codes) and Google (only when you choose Google Sign-In). If you opt in to anonymous usage analytics, anonymized interaction events (without health data, personal identity or IP geolocation) are processed on our behalf by PostHog (EU Cloud). We may disclose account data if required by law. We never sell your personal data or share health data with advertisers or data brokers.</p>
 
     <h2>Retention, export &amp; deletion</h2>
     <ul>
